@@ -103,7 +103,7 @@ export default function SessionsScreen() {
 
   const toggleFilters = () => {
     const toValue = filtersExpanded ? 0 : 1;
-    
+
     Animated.parallel([
       Animated.spring(rotateAnim, {
         toValue,
@@ -122,7 +122,7 @@ export default function SessionsScreen() {
         useNativeDriver: false,
       }),
     ]).start();
-    
+
     setFiltersExpanded((prev) => !prev);
   };
 
@@ -133,7 +133,7 @@ export default function SessionsScreen() {
 
   const filterContentHeight = heightAnim.interpolate({
     inputRange: [0, 1],
-    outputRange: [0, 140],
+    outputRange: [0, 115],
   });
 
   const filterContentOpacity = opacityAnim.interpolate({
@@ -253,130 +253,130 @@ export default function SessionsScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <Pressable style={{ flex: 1 }} onPress={Keyboard.dismiss}>
-      <View style={styles.header}>
-        <Text style={styles.title}>Sessions</Text>
-        <Text style={styles.subtitle}>Your charging history</Text>
-      </View>
+        <View style={styles.header}>
+          <Text style={styles.title}>Sessions</Text>
+          <Text style={styles.subtitle}>Your charging history</Text>
+        </View>
 
-      {/* Filter Section - Outside FlatList to prevent keyboard issues */}
-      <View style={styles.filterWrapper}>
-        <View style={styles.filtersSection}>
-          {/* Collapsible Header */}
-          <Pressable style={styles.filterToggle} onPress={toggleFilters}>
-            <View style={styles.filterToggleLeft}>
-              <Ionicons name="options-outline" size={18} color="#0f231c" />
-              <Text style={styles.filterToggleText}>Filters</Text>
-              {(typeFilters.length < 3 || search.length > 0) && (
-                <View style={styles.filterBadge}>
-                  <Text style={styles.filterBadgeText}>
-                    {3 - typeFilters.length + (search.length > 0 ? 1 : 0)}
-                  </Text>
-                </View>
-              )}
-            </View>
-            <Animated.View style={{ transform: [{ rotate: chevronRotation }] }}>
-              <Ionicons name="chevron-down" size={20} color="#8E8E93" />
-            </Animated.View>
-          </Pressable>
+        {/* Filter Section - Outside FlatList to prevent keyboard issues */}
+        <View style={styles.filterWrapper}>
+          <View style={styles.filtersSection}>
+            {/* Collapsible Header */}
+            <Pressable style={styles.filterToggle} onPress={toggleFilters}>
+              <View style={styles.filterToggleLeft}>
+                <Ionicons name="options-outline" size={18} color="#0f231c" />
+                <Text style={styles.filterToggleText}>Filters</Text>
+                {(typeFilters.length < 3 || search.length > 0) && (
+                  <View style={styles.filterBadge}>
+                    <Text style={styles.filterBadgeText}>
+                      {3 - typeFilters.length + (search.length > 0 ? 1 : 0)}
+                    </Text>
+                  </View>
+                )}
+              </View>
+              <Animated.View style={{ transform: [{ rotate: chevronRotation }] }}>
+                <Ionicons name="chevron-down" size={20} color="#8E8E93" />
+              </Animated.View>
+            </Pressable>
 
-          {/* Collapsible Content */}
-          <Animated.View
-            style={[
-              styles.filterContent,
-              {
-                height: filterContentHeight,
-                opacity: filterContentOpacity,
-                overflow: "hidden",
-              },
-            ]}
-          >
-            {/* Search */}
-            <View style={styles.searchContainer}>
-              <Ionicons name="search" size={18} color="#8E8E93" />
-              <TextInput
-                style={styles.searchInput}
-                placeholder="Search station..."
-                placeholderTextColor="#C7C7CC"
-                value={search}
-                onChangeText={setSearch}
-              />
-              {search.length > 0 && (
-                <Pressable onPress={() => setSearch("")}>
-                  <Ionicons name="close-circle" size={18} color="#C7C7CC" />
-                </Pressable>
-              )}
-            </View>
+            {/* Collapsible Content */}
+            <Animated.View
+              style={[
+                styles.filterContent,
+                {
+                  height: filterContentHeight,
+                  opacity: filterContentOpacity,
+                  overflow: "hidden",
+                },
+              ]}
+            >
+              {/* Search */}
+              <View style={styles.searchContainer}>
+                <Ionicons name="search" size={18} color="#8E8E93" />
+                <TextInput
+                  style={styles.searchInput}
+                  placeholder="Search station..."
+                  placeholderTextColor="#C7C7CC"
+                  value={search}
+                  onChangeText={setSearch}
+                />
+                {search.length > 0 && (
+                  <Pressable onPress={() => setSearch("")}>
+                    <Ionicons name="close-circle" size={18} color="#C7C7CC" />
+                  </Pressable>
+                )}
+              </View>
 
-            {/* Type Chips */}
-            <View style={styles.typeChips}>
-              {(["AC", "DC", "HPC"] as StationType[]).map((type) => {
-                const active = typeFilters.includes(type);
-                const color = typeColors[type];
-                return (
-                  <Pressable
-                    key={type}
-                    onPress={() => toggleType(type)}
-                    style={[
-                      styles.chip,
-                      {
-                        backgroundColor: active ? color : "#F5F5F5",
-                        borderColor: active ? color : "#E0E0E0",
-                      },
-                    ]}
-                  >
-                    <View style={styles.chipIcons}>
-                      {Array.from({ length: typeLightningCount[type] }).map(
-                        (_, idx) => (
-                          <View
-                            key={idx}
-                            style={{
-                              marginLeft: idx > 0 ? -7 : 0,
-                              zIndex: idx,
-                            }}
-                          >
-                            <Ionicons
-                              name="flash"
-                              size={14}
-                              color={active ? "#fff" : color}
-                            />
-                          </View>
-                        )
-                      )}
-                    </View>
-                    <Text
+              {/* Type Chips */}
+              <View style={styles.typeChips}>
+                {(["AC", "DC", "HPC"] as StationType[]).map((type) => {
+                  const active = typeFilters.includes(type);
+                  const color = typeColors[type];
+                  return (
+                    <Pressable
+                      key={type}
+                      onPress={() => toggleType(type)}
                       style={[
-                        styles.chipText,
-                        { color: active ? "#fff" : "#333" },
+                        styles.chip,
+                        {
+                          backgroundColor: active ? color : "#F5F5F5",
+                          borderColor: active ? color : "#E0E0E0",
+                        },
                       ]}
                     >
-                      {type}
-                    </Text>
-                  </Pressable>
-                );
-              })}
-            </View>
-          </Animated.View>
-        </View>
-      </View>
-
-      <FlatList
-        data={filteredSessions}
-        keyExtractor={(item) => item.id}
-        renderItem={renderSession}
-        contentContainerStyle={styles.list}
-        onEndReached={loadMore}
-        onEndReachedThreshold={0.3}
-        ListFooterComponent={renderFooter}
-        ListEmptyComponent={
-          <View style={styles.emptyState}>
-            <Ionicons name="search-outline" size={48} color="#C7C7CC" />
-            <Text style={styles.emptyText}>No sessions found</Text>
+                      <View style={styles.chipIcons}>
+                        {Array.from({ length: typeLightningCount[type] }).map(
+                          (_, idx) => (
+                            <View
+                              key={idx}
+                              style={{
+                                marginLeft: idx > 0 ? -7 : 0,
+                                zIndex: idx,
+                              }}
+                            >
+                              <Ionicons
+                                name="flash"
+                                size={14}
+                                color={active ? "#fff" : color}
+                              />
+                            </View>
+                          )
+                        )}
+                      </View>
+                      <Text
+                        style={[
+                          styles.chipText,
+                          { color: active ? "#fff" : "#333" },
+                        ]}
+                      >
+                        {type}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            </Animated.View>
           </View>
-        }
-        showsVerticalScrollIndicator={false}
-        keyboardShouldPersistTaps="handled"
-        keyboardDismissMode="on-drag"
-      />
+        </View>
+
+        <FlatList
+          data={filteredSessions}
+          keyExtractor={(item) => item.id}
+          renderItem={renderSession}
+          contentContainerStyle={styles.list}
+          onEndReached={loadMore}
+          onEndReachedThreshold={0.3}
+          ListFooterComponent={renderFooter}
+          ListEmptyComponent={
+            <View style={styles.emptyState}>
+              <Ionicons name="search-outline" size={48} color="#C7C7CC" />
+              <Text style={styles.emptyText}>No sessions found</Text>
+            </View>
+          }
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="on-drag"
+        />
       </Pressable>
     </SafeAreaView>
   );
